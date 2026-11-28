@@ -18,6 +18,7 @@ web translation/search, or keyboard-content recording integration.
   history can retain the original, unredacted image and annotations under
   Application Support. Disable history before sensitive captures and clear
   existing history separately.
+- Editable `.macshot` files also contain the original pixels and editable annotations. To share a redacted image, export a flattened image instead of the project.
 - Original recordings, pointer/click data, optional camera tracks and project
   edits remain under Application Support for recovery. Closing the editor or
   deleting an exported copy does not delete these originals. Obsolete typed-input

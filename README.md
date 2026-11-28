@@ -72,6 +72,11 @@ after installing MShot. Settings, capture history and recordings keep their exis
 - **Multi-monitor** — captures all screens simultaneously; drag a selection across screens for a stitched image
 - **Quick save** — `Cmd+Shift+S` to select and save/copy instantly without annotation. Enter key also saves/copies based on preference.
 - **Quick OCR** — `Cmd+Shift+T` to select and extract text instantly
+- **Move mode (optional)** — turn on **Settings → Capture → Start captures in move mode** and dragging inside a new selection repositions it until you pick an annotation tool; Space and the Move Selection button move the area at any time
+
+### Editable projects
+
+In the editor, press **⇧⌘S** to save a `.macshot` project. Reopen it from Finder or **File → Open** to edit the original capture, annotations and measurement scale. For a redacted copy to share, export a flattened image.
 
 ### Annotation Tools
 - **Arrow** — 5 styles: single, thick/banner, double, open, tail; flip direction toggle; right-click to add anchor points for complex curves
@@ -160,6 +165,8 @@ after installing MShot. Settings, capture history and recordings keep their exis
 | `Cmd+0` | Reset zoom to 1x |
 | `Esc` | Cancel / close popover |
 | `Delete` | Remove selected annotation |
+| Arrow keys / Shift + arrow keys | Move selected annotations by 1 pt / 10 pt |
+| Arrow keys / Shift + arrow keys | Move selected annotations by 1 pt / 10 pt |
 | `Tab` | Toggle window snap mode |
 | `F` | Capture full screen (snap mode) |
 | `Shift` (while drawing) | Constrain to straight lines / perfect shapes |
@@ -182,7 +189,8 @@ after installing MShot. Settings, capture history and recordings keep their exis
 | `H` | Highlight (spotlight) |
 | `I` | Color Sampler |
 | `G` | Stamp / Emoji |
-| `S` | Select & Edit |
+| `V` | Select & Move (drag on empty space to select multiple annotations) |
+| `S` | Auto-adjust the capture selection |
 | `E` | Open in Editor |
 
 </details>
@@ -191,7 +199,9 @@ after installing MShot. Settings, capture history and recordings keep their exis
 
 ## Permissions
 
-MShot requires **Screen Recording** permission. macOS will prompt you on first capture.
+MShot requires **Screen Recording** permission. On first launch, click **Open Screen Recording Settings** in MShot and enable it in System Settings. If macOS asks, choose **Quit & Reopen** before trying to capture again.
+
+If captures stop working after an update even though MShot is switched on, MShot shows a **Turn Screen Recording back on** window: remove MShot from the list and add it again. If that doesn't help, run the Terminal command shown in that window, which resets MShot's privacy entries, and restart MShot.
 
 The app has no sandbox network-client permission. Opening a QR link uses your browser; the system share sheet can send content
 through a service you explicitly choose. OCR, translation with already-installed

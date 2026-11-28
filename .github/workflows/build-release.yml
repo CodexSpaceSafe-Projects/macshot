@@ -152,12 +152,14 @@ jobs:
           # Sign embedded native runtime code, if any, before sealing the app.
           while IFS= read -r -d '' code; do
             codesign "${SIGNING_ARGS[@]}" "$code"
-          done < <(find "$APP_PATH/Contents" -depth \( -name '*.dylib' -o -name '*.framework' -o -name '*.xpc' \) -print0)
+          done < <(find "$APP_PATH/Contents" -depth \( -name '*.dylib' -o -name '*.framework' \) -print0)
+          codesign "${SIGNING_ARGS[@]}" --entitlements macshotOCRService/OCR.entitlements "$APP_PATH/Contents/XPCServices/macshotOCR.xpc"
           codesign "${SIGNING_ARGS[@]}" --entitlements macshot/macshot.entitlements "$APP_PATH"
           codesign --verify --deep --strict "$APP_PATH"
 
       - name: Verify offline sandbox
         run: |
+          scripts/verify-ocr-service.sh "$APP_PATH"
           codesign -d --entitlements - --xml "$APP_PATH" > "$RUNNER_TEMP/offline-entitlements.plist"
           python3 - <<'PY'
           import os
