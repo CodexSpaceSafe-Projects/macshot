@@ -7,7 +7,7 @@ codesign --verify --strict "$service"
 codesign -d --entitlements - --xml "$service" | python3 -c '
 import plistlib, sys
 from pathlib import Path
-entitlements = plistlib.load(sys.stdin.buffer)
+entitlements = plistlib.loads(sys.stdin.buffer.read())
 security = {k: v for k, v in entitlements.items() if k.startswith("com.apple.security.")}
 if security != {"com.apple.security.app-sandbox": True}:
     sys.exit("OCR service must have only the app sandbox entitlement")
