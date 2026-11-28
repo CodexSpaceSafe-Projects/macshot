@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [4.6.0] - 2026-11-28
 
 ### New
 
@@ -32,7 +32,7 @@
 
 ### Improved
 
-- **OCR runs in its own helper process.** On macOS 27, a recognition that gets stuck no longer makes later OCR slow or empty until MShot restarts; the fast model answers meanwhile and the helper is replaced. (#508)
+- **OCR runs in its own sandboxed helper process.** Accurate recognition now reads ordinary-sized text on 5K screenshots. On macOS 27, a recognition that gets stuck no longer makes later OCR slow or empty until MShot restarts; the fast model answers meanwhile and the helper is replaced. (#508)
 - **Screen Recording that won't come back after the signature change**: the "Turn Screen Recording back on" window shows the exact reset command with Copy and Restart buttons. (#496)
 - MShot no longer asks for Screen Recording again and again while access is being repaired, and new users no longer see the "Welcome back" version of the permission window. Thanks @newtonlorenz. (#493)
 
