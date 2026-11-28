@@ -26,9 +26,16 @@ scripts/verify-ocr-service.sh "$probe_bundle"
 echo "PROBE APP: $probe_bundle"
 status=0
 "$probe_bundle/Contents/MacOS/MShot" 2>"$probe_directory/run.err" | tee "$probe_directory/run.log" || status=$?
+if ! grep -qx 'PROBE PASSED' "$probe_directory/run.log"; then
+  cat "$probe_directory/run.err" >&2
+  status=1
+fi
 service_pid=$(sed -n 's/^SERVICE PID //p' "$probe_directory/run.log" | tail -1)
 sleep 2
-if [[ -n "$service_pid" && "$service_pid" != nil ]] && kill -0 "$service_pid" 2>/dev/null; then
+if [[ ! "$service_pid" =~ ^[1-9][0-9]*$ ]]; then
+  echo "FAIL: missing final service process identifier"
+  status=1
+elif kill -0 "$service_pid" 2>/dev/null; then
   echo "FAIL: service process $service_pid outlived the app"
   status=1
 else

@@ -54,6 +54,9 @@ enum VisionOCR {
                 do {
                     var request = RecognizeTextRequest()
                     request.recognitionLevel = recognitionLevel == .accurate ? .accurate : .fast
+                    if recognitionLevel == .accurate {
+                        request.minimumTextHeightFraction = minimumTextHeight(for: cgImage)
+                    }
                     request.usesLanguageCorrection = true
                     request.automaticallyDetectsLanguage = true
                     let languages = recognitionLanguages(
@@ -115,6 +118,9 @@ enum VisionOCR {
 
     nonisolated private static func performLegacy(_ request: VNRecognizeTextRequest,
                                                   cgImage: CGImage) -> Result<[OCRTextObservation], Error> {
+        if request.recognitionLevel == .accurate {
+            request.minimumTextHeight = minimumTextHeight(for: cgImage)
+        }
         do {
             try VNImageRequestHandler(cgImage: cgImage, options: [:]).perform([request])
             let lines = (request.results ?? []).compactMap { observation -> OCRTextObservation? in
@@ -127,6 +133,13 @@ enum VisionOCR {
         } catch {
             return .failure(error)
         }
+    }
+
+    /// Vision's default 1/32 cutoff ignores text shorter than 90 pixels on a
+    /// 2880-pixel capture. Keep small-image sensitivity and include ordinary UI
+    /// text on larger displays without treating single-pixel noise as text.
+    nonisolated private static func minimumTextHeight(for image: CGImage) -> Float {
+        min(1.0 / 32, 12.0 / Float(image.height))
     }
 
     /// The user's languages: system order first, then macshot's own UI language.
